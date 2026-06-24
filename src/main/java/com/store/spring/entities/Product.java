@@ -1,6 +1,9 @@
 package com.store.spring.entities;
 
 import java.math.BigDecimal;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.NotBlank;
@@ -11,6 +14,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,13 +25,12 @@ import lombok.Setter;
 //Entity, Table is came from jpa
 @Entity
 @Table(name = "products")
-//They are came from lombok
+// They are came from lombok
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-
 
 public class Product {
     @Id
@@ -51,5 +54,9 @@ public class Product {
     @Min(value = 0, message = "Stock cannot be less than 0")
     @Column(name = "stock_Quantity", nullable = false)
     private Integer stockQuantity;
+
+    @JsonIgnore //this will skip the order of orders
+    @OneToMany(mappedBy = "product")
+    private List<OrderItem> orderItems;
 
 }
